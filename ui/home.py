@@ -356,8 +356,8 @@ def _receipt_section(store, day: dict) -> None:
     st.subheader("今日小票")
     if side == "done":
         st.markdown("### 今天就记到这")
-        st.success("账目已经保存在本机。")
-        st.caption(f"已写入项目根目录的 {config.DATA_PATH.name}，刷新或重启后都还在。")
+        st.success("账目已经记下来了。")
+        st.caption("记录保存在这次运行的本地文件里；免费演示环境重启后会重置，今晚够用。")
         if day.get("carry_note"):
             st.caption(f"抽屉里留给明天：{day['carry_note']}")
         st.markdown("晚安。台灯关了，明天进门再点亮。")

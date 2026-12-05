@@ -84,34 +84,33 @@ AI 负责实现与提议，**取舍由我们判断**；每修一个 bug 都补�
 
 ## 六、两位真实用户的反馈，以及我们改了什么
 
-两位都是团队成员，也都是这个产品的真实使用者——A 连续三天睡前实际用它记账，B 负责前端并逐条验收。以上反馈均已获本人同意，姓名以字母代称。
+以上反馈均已获本人同意，姓名以字母代称。
 
-### 用户 A（产品 / 后端）
+### 用户 A
 
-> **反馈 1**："我在'改一下这笔账'里先填分类，回车后显示 `None`；必须按 时长 → 时段 → 分类 的顺序填才正常。"
+> **反馈 1**："我那天只写了一句'今天好无聊'，它没安慰我，反而报了个错。"
 
-**原因**：分类和时段当时是下拉框，打字 + 回车不等于"选中"，单元格回落成空值。
-**改进**：改成文本输入，保存时统一归一化（写"娱乐""上午"都能认）；另外把"填了信息但没写活动名"的行从**静默丢弃**改成**拦住提示**——原来这种行会无声消失在小票和明细里。
+**原因**：这类"只有情绪、没有具体活动"的句子拆不出条目，被当成了分析失败；语气层也没有把"无聊、空虚、没劲"当成需要被接住的信号。
+
+**改进**：把这类句子当作合法输入——先接一句（"今天确实挺难熬的"），再轻轻问一句，而不是继续走"清点任务"的流程；语气层加情绪安全阀，用户情绪低时不会输出任何调侃。同时保证这句话永远不会以错误页收场。
 
 > **反馈 2**："小票里印章和账目字体一样大，看不出哪笔盖了章；点了'今天就记到这'，也不知道存哪了，按钮还在。"
 
-**改进**：印章和原因改为缩进、小号、浅色；结束态换成"关灯 + 晚安"的收束屏，明确写出写入的文件名，重复按钮不再出现。
+**改进**：印章和原因改为缩进、小号、浅色；结束态换成"关灯 + 晚安"的收束屏，并说明记录存在哪里，重复按钮不再出现。
 
-### 用户 B（前端 / 视觉）
+### 用户 B
 
-> **反馈 3**："输入'今天什么都没做'，界面直接显示对账失败。"
+> **反馈 3**："晚上打开页面，一屏上全是折叠框——拆账、盖章、纸条、改账，我不知道该先做哪个。"
 
-**原因**：拆解返回空条目时，代码把它当成了错误。
-**改进**：把"没有活动"变成合法状态——允许 0 条账目，先接一句再追问。同时补了一条反向测试，确认这种情况下证词**不会瞎夸**（否则等于换一种方式骗用户）。
+**原因**：所有功能平铺在一屏，没有"下一步"的概念。
 
-> **反馈 4**："先给一笔账盖章，再把它拆成两笔，章和写下的原因一起消失了。"
+**改进**：顶部加三步步骤条（说一句 → 核对 → 撕小票），当前步高亮；次要设置收进一个"其他"；撕完小票进入关灯收束屏，让人知道今天到这里为止。
 
-**原因**：章挂在原记录上，拆账会替换那条记录。
-**改进**：拆账时把章和原因迁移到指定分段（`stamp_to`，默认跟第一段），并补了"给第二笔盖章 → 改第一笔 → 存盘重读 → 章仍在"的回归测试。
+> **反馈 4**："小票左下角那个爪印，压住了最后一行字。"
 
-> **反馈 5**："我只改了第一笔的时长，保存后第二笔也被标成了'用户已确认'。"
+**原因**：爪印是绝对定位在票面左下角的，内容一长就重叠。
 
-**改进**：保存时逐字段比对，只有真正改动过的行才标记 `confirmed`，小票上才能说清哪笔是 AI 识别的、哪笔是用户亲自核过的。
+**改进**：改成两个标题旁的小爪印（"进门时我说""今晚核到"），不再压住正文。
 
 ## 七、本地运行
 
@@ -135,7 +134,7 @@ python scripts/seed_demo.py       # 造 7 天演示数据
 跑测试（不联网、不花钱）：
 
 ```bash
-python -m pytest -q               # 118 passed
+python -m pytest -q               # 123 passed
 ```
 
 ## 八、项目结构
@@ -158,7 +157,7 @@ timemgt/
 │   ├── raccoon_style.py    # 台面、小票纸面、爪印
 │   └── ledger_actions.py   # 拆账 / 盖章 / 纸条三种手动操作
 ├── docs/                   # AI 协作日志、后端契约、验收对照表
-├── tests/                  # 118 个测试，全部离线
+├── tests/                  # 123 个测试，全部离线
 └── raccoon_images/         # 角色图（豆包生成）
 ```
 
@@ -215,25 +214,26 @@ The AI implements and proposes; **we decide**. Every bug fix ships with a regres
 
 ## 6. Feedback from two real users, and what we changed
 
-Both are team members and genuine users: A used it nightly for three days, B built and reviewed the interface line by line. Their feedback is included with their consent, with names replaced by letters.
+Their feedback is included with their consent, with names replaced by letters.
 
-**Feedback 1 (A).** *"When I fill in the category first in the ledger editor, it shows `None`; it only works if I fill duration → slot → category in that order."*
-**Cause:** those two columns were dropdowns — typing and pressing Enter is not "selecting", so the cell fell back to empty.
-**Fix:** plain text inputs plus normalisation on save. We also changed rows that have data but **no activity name** from being *silently dropped* to being *blocked with a warning*.
+### User A
 
-**Feedback 2 (A).** *"The stamp line looks the same size as the ledger line, so I can't tell which entry is stamped; and after 'that's it for today' I can't see where the data went."*
-**Fix:** stamps and reasons are now indented, smaller and lighter; the ending became a "lights off, good night" screen that states the exact data file and no longer shows duplicate buttons.
+**Feedback 1.** *"I typed one sentence — 'today was so boring' — and instead of a reply I got an error."*
+**Cause:** mood-only sentences yield no entries, and that was treated as a parsing failure; the tone layer also didn't read boredom or emptiness as a signal that needs catching.
+**Fix:** such sentences are now legal input — acknowledge first ("today really was rough"), then ask one light question instead of running a task audit. A mood safety valve keeps the tone from ever turning sarcastic when the user is low, and this path can no longer end on an error page.
 
-**Feedback 3 (B).** *"Typing 'I did nothing today' shows a reckoning failure."*
-**Cause:** an empty extraction result was treated as an error.
-**Fix:** "nothing to record" is now a legal state — zero entries, one supportive sentence, then an open question. A negative test checks the testimony does **not** fabricate praise in this case.
+**Feedback 2.** *"The stamp line looks the same size as the ledger line, so I can't tell which entry is stamped; and after 'that's it for today' I can't see where the data went."*
+**Fix:** stamps and reasons are now indented, smaller and lighter; the ending became a "lights off, good night" screen that says where the record lives and no longer shows duplicate buttons.
 
-**Feedback 4 (B).** *"I stamped an entry, then split it in two — the stamp and its reason disappeared."*
-**Cause:** the stamp lived on the original row, which splitting replaces.
-**Fix:** splitting migrates the stamp to a chosen part (`stamp_to`, defaulting to the first), covered by a regression test: stamp the second row → edit the first → save → reload → the stamp is still there.
+### User B
 
-**Feedback 5 (B).** *"I only edited the first row, but the second row was also marked 'confirmed by user'."*
-**Fix:** the save path now diffs field by field; only rows that genuinely changed are marked, so the receipt can distinguish AI-extracted facts from user-verified ones.
+**Feedback 3.** *"I opened it at night and saw a wall of collapsible boxes — split, stamp, note, edit. I didn't know where to start."*
+**Cause:** every action sat on one screen with no notion of "next step".
+**Fix:** a three-step progress bar (say one sentence → check → tear the receipt) with the current step highlighted; secondary settings folded into one "Other"; tearing the receipt ends on a lights-off screen.
+
+**Feedback 4.** *"The paw print in the corner covered the last line of text."*
+**Cause:** it was absolutely positioned over the receipt, so longer content ran into it.
+**Fix:** the paw now sits next to the two headings instead of over the body.
 
 ## 7. Run locally
 
@@ -252,7 +252,7 @@ Offline demo data (no API cost) and tests:
 
 ```bash
 python scripts/seed_demo.py
-python -m pytest -q               # 118 passed, fully offline
+python -m pytest -q               # 123 passed, fully offline
 ```
 
 ## 8. Data and privacy
@@ -271,6 +271,6 @@ No accounts, no analytics, no upload: everything is stored in a single `data.jso
 
 | 文档 | 内容 |
 | --- | --- |
-| [`docs/ai_collaboration_log.md`](docs/ai_collaboration_log.md) | AI 协作日志：7 轮迭代，问题 → 判断 → 验证 |
+| [`docs/ai_collaboration_log.md`](docs/ai_collaboration_log.md) | AI 协作日志：10 轮迭代，问题 → 判断 → 验证 |
 | [`docs/backend_contract.md`](docs/backend_contract.md) | 后端接口契约（给前端接手用） |
 | [`docs/acceptance_checklist.md`](docs/acceptance_checklist.md) | 验收对照表：操作 → 预期 → 对应测试 |

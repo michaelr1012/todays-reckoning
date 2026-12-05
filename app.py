@@ -100,7 +100,7 @@ def _sidebar(store) -> None:
         else:
             st.warning("没有读到 API Key，对账会失败。", icon=":material/key_off:")
 
-        st.caption(f"数据 · {config.DATA_PATH.name}")
+        st.caption("数据 · 本机文件")
 
         with st.expander("怎么配置 API Key"):
             st.markdown(
@@ -111,6 +111,9 @@ def _sidebar(store) -> None:
 
 `.env` 已在 `.gitignore` 里，不会进仓库。想换接口（任何 OpenAI 兼容服务）就改
 `LLM_BASE_URL` 和 `LLM_MODEL`。
+
+**部署在云端时**：不用管 `.env`，直接在平台的 Secrets 里填 `DEEPSEEK_API_KEY`，
+改完记得重启（Reboot）应用，否则跑的还是旧配置。
 """
             )
             if st.button("测试一下 Key", icon=":material/network_check:"):
@@ -133,7 +136,7 @@ def _sidebar(store) -> None:
                 store.clear_all()
                 st.rerun()
 
-        st.caption("MVP v0.1 · 数据只存在本机")
+        st.caption("MVP v0.1 · 数据存在运行环境本地")
         st.caption(f"本会话已用模型调用 {int(st.session_state.get('llm_calls', 0))} / {MAX_CALLS} 次")
 
         st.divider()
