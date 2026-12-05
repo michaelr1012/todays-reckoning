@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-04",
+  "raw_text": "下午在 B 站看视频，晚上刷手机",
+  "day_summary": "",
+  "segments": [
+    {
+      "id": "f1a",
+      "category": "学习",
+      "activity": "B站看线代课程",
+      "minutes": 50,
+      "slot": "下午",
+      "source": "user_edit",
+      "confirmed": true,
+      "edits": [],
+      "weight": "",
+      "weight_note": ""
+    },
+    {
+      "id": "f1b",
+      "category": "待确认",
+      "activity": "B站看视频（用途待确认）",
+      "minutes": 20,
+      "slot": "下午",
+      "source": "user_edit",
+      "confirmed": true,
+      "edits": [],
+      "weight": "",
+      "weight_note": ""
+    }
+  ],
+  "testimony": "你今天在 B 站看了 50 分钟线代课程，剩下 20 分钟还没对上用途。",
+  "cited_facts": [
+    "f1a",
+    "f1b"
+  ],
+  "prescription": {
+    "action": "把线代第三章的例题过一遍",
+    "duration_minutes": 15,
+    "reason": "课已经看了一半，趁记忆还在做两道题。",
+    "tip": "明天早上第一件事，先翻到例题那一页。",
+    "done": false
+  },
+  "level": 3,
+  "feel_level": null,
+  "tone_key": "level_2",
+  "tone_mode": "auto",
+  "tone_reason": "按今天的记录判断。",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "B 站那段大概在做什么？",
+      "anchor": "B站看视频",
+      "answer": "看的是线代课，大概 50 分钟",
+      "answered": true,
+      "target_key": "detail:f1",
+      "options": []
+    }
+  ],
+  "asked_anchors": [
+    "detail:f1"
+  ],
+  "chat": [
+    {
+      "role": "user",
+      "text": "下午在 B 站看视频，晚上刷手机",
+      "kind": "opening",
+      "question_ids": []
+    },
+    {
+      "role": "assistant",
+      "text": "嗯，先把这两段记下来。B 站那段能再具体一点吗？",
+      "kind": "probe",
+      "question_ids": [
+        "q1"
+      ]
+    },
+    {
+      "role": "user",
+      "text": "看的是线代课，大概 50 分钟",
+      "kind": "answer",
+      "question_ids": [
+        "q1"
+      ]
+    },
+    {
+      "role": "assistant",
+      "text": "",
+      "kind": "final",
+      "question_ids": []
+    }
+  ],
+  "carry_note": "",
+  "want_prescription": true,
+  "created_at": "2026-12-04T15:51:27",
+  "updated_at": "2026-12-04T15:51:27"
+}

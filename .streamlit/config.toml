@@ -1,0 +1,35 @@
+# 今日对账 · 主题配置
+# 纸张感底色 + 墨绿主色：睡前阅读不刺眼，证词和处方要像"记录"而不是"报告"。
+
+[theme]
+base = "light"
+primaryColor = "#3b6e5a"
+backgroundColor = "#faf9f6"
+secondaryBackgroundColor = "#f2efe8"
+textColor = "#1f1e1b"
+borderColor = "#e3ded2"
+showWidgetBorder = true
+baseRadius = "8px"
+buttonRadius = "8px"
+baseFontSize = 15
+
+# 七个分类的固定配色，图表和卡片共用一套颜色
+chartCategoricalColors = [
+  "#3b6e5a", # 学习
+  "#d1603d", # 运动
+  "#8a6f9e", # 社交
+  "#c98a3c", # 娱乐
+  "#8d8577", # 杂事
+  "#5b6f9c", # 睡眠
+  "#c0b8a8", # 待确认
+]
+
+[theme.sidebar]
+backgroundColor = "#f5f2ec"
+borderColor = "#e3ded2"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false

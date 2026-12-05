@@ -1,0 +1,22 @@
+# 密钥
+.env
+.streamlit/secrets.toml
+
+# 本地数据（含私人日程，绝不入库）
+data.json
+data.json.tmp
+data.json.corrupt-*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+raccoon-demo.json*
